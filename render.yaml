@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: estoque-erp-api
+    runtime: docker
+    dockerfilePath: ./modulo-estoque/Dockerfile
+    dockerContext: ./modulo-estoque
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORE_URL
+        sync: false
+      - key: CORE_VERIFY_PATH
+        value: /auth/verify
+      - key: CORE_VERIFY_TIMEOUT_SECONDS
+        value: 5
+      - key: FRONTEND_URL
+        sync: false

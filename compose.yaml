@@ -1,0 +1,11 @@
+services:
+  estoque-api:
+    build:
+      context: ./modulo-estoque
+      dockerfile: Dockerfile
+    env_file:
+      - ./modulo-estoque/.env
+    ports:
+      - "8003:8003"
+    environment:
+      PORT: 8003
